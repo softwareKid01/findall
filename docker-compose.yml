@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17 # Koristit ćemo fiksnu verziju 17 da izbjegnemo ove probleme sa verzijom 18+
+    container_name: findall_app_db_cont
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: FindAll2024!
+      POSTGRES_DB: findall_app_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - findall_final_storage:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+
+volumes:
+  findall_final_storage:
